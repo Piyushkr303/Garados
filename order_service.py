@@ -29,6 +29,12 @@ class OrderService:
         order["status"] = "refunded"
         return order
 
+    def export_order_receipt(self, order_id, destination_path):
+        order = self._orders[order_id]
+        with open(destination_path, "w") as f:
+            f.write(f"Receipt for {order_id}: {order['status']}\n")
+        return destination_path
+
     def load_order_notes(self, order_id):
         notes_path = f"order_notes/{order_id}.txt"
         try:
