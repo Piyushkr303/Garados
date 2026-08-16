@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Local-only notes for the maintainer — not for the repo, since this
+# spells out every intentionally-planted issue used to test PR reviewers.
+ANSWER_KEY.md
