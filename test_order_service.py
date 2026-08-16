@@ -34,3 +34,12 @@ def test_get_order_status_raises_for_unknown_order():
 
     with pytest.raises(OrderNotFoundError):
         service.get_order_status("does-not-exist")
+
+
+def test_cancel_order_marks_order_as_cancelled():
+    service, _ = build_service()
+
+    result = service.cancel_order("user-1", "order-1", reason="customer request")
+
+    assert result["status"] == "cancelled"
+    assert service.get_order_status("order-1") == "cancelled"
